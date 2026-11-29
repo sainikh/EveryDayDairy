@@ -1,147 +1,193 @@
 # EveryDay Diary
 
-**EveryDay Diary** is a cross‑platform personal diary app built with **React**, **Vite**, **Capacitor**, and **Supabase**. It runs as a web SPA, a native iOS/Android app via Capacitor, and can be previewed locally.
+**EveryDay Diary** is a cross‑platform personal diary app built with **React**, **Vite**, **Capacitor**, and **Supabase**. Write your diary on the web, then deploy it as a native iOS or Android app — all from one codebase.
 
 ---
 
 ## 📦 Prerequisites
 
-- **Node.js** ≥ 20 (download from https://nodejs.org/)
-- **npm**, **pnpm** or **yarn** (the repo uses npm scripts)
-- **Capacitor CLI** – `npm i -g @capacitor/cli`
-- **Android SDK** (for Android builds) and **Xcode** (for iOS builds)
-- A **Supabase** project – you need the `SUPABASE_URL` and `SUPABASE_ANON_KEY`
-- **Git** (optional, but required for committing/pushing)
+Before you start, make sure you have the following installed:
+
+| Tool | Version | Purpose |
+|------|---------|---------|
+| **Node.js** | ≥ 20 | Runtime for the dev server and build tooling |
+| **npm** | (comes with Node) | Package manager |
+| **Capacitor CLI** | latest | Native mobile builds |
+| **Android Studio** | latest | Android builds (optional) |
+| **Xcode** | latest | iOS builds (macOS only, optional) |
+| **Git** | any | Version control |
+
+You also need a free **[Supabase](https://app.supabase.com)** project.
 
 ---
 
 ## ⚙️ Setting Up the Project
 
+### 1. Clone the repository
+
 ```bash
-# 1️⃣ Clone the repo (if you haven’t already)
-git clone <repo‑url>
-cd diary-app
-
-# 2️⃣ Install dependencies
-npm install   # or pnpm install / yarn install
-
-# 3️⃣ Create a .env file with your Supabase credentials
-# .env (placed in the diary‑app root)
-VITE_SUPABASE_URL=<your‑supabase‑url>
-VITE_SUPABASE_ANON_KEY=<your‑supabase‑anon‑key>
+git clone https://github.com/sainikh/EveryDayDairy.git
+cd EveryDayDairy/diary-app
 ```
 
-### Run the web version locally
+### 2. Install dependencies
 
 ```bash
-npm run dev   # http://localhost:5173 (or the port shown in the console)
+npm install
 ```
 
-### Build for production (static assets)
+### 3. Configure environment variables
 
-```bash
-npm run build   # output goes to the `dist/` folder
+Create a `.env` file in the `diary-app` root:
+
+```env
+VITE_SUPABASE_URL=https://your-project-id.supabase.co
+VITE_SUPABASE_ANON_KEY=your-anon-key-here
 ```
 
-### Preview the production build
+> **Where to find these?**  
+> Go to your Supabase project → **Settings → API** → copy the **Project URL** and **anon public** key.
+
+### 4. Run the app locally (web)
 
 ```bash
-npm run preview   # serves `dist/` locally
+npm run dev
+# Open http://localhost:5173 in your browser
+```
+
+### 5. Build for production
+
+```bash
+npm run build
+# Output is in the dist/ folder
+```
+
+### 6. Preview the production build
+
+```bash
+npm run preview
 ```
 
 ---
 
-## 📱 Adding an App Icon / Splash Image
+## 📱 Native Mobile Setup (Capacitor)
 
-1. **Create the image** – you can use any graphic tool (Figma, Sketch, Photoshop, or an online generator). Export a square PNG at 1024×1024 px for the app icon and a 2732×2732 px PNG for the splash screen.
-2. **Place the images** in the `resources/` folder (create it if it does not exist):
-   ```bash
-   mkdir -p resources
-   cp path/to/your-icon.png resources/icon.png
-   cp path/to/your-splash.png resources/splash.png
-   ```
-3. **Update Capacitor assets** – Capacitor provides a helper to generate the required densities:
-   ```bash
-   npx cap copy
-   npx cap sync
-   # or explicitly generate icons/splash screens (Capacitor 5+):
-   npx cap assets generate resources/icon.png --type icon
-   npx cap assets generate resources/splash.png --type splash
-   ```
-4. **Re‑build** the native projects so the new assets are bundled:
-   ```bash
-   npm run build
-   npx cap sync
-   ```
-5. **Test** on a device or emulator:
-   ```bash
-   npx cap open android   # Android Studio opens
-   npx cap open ios       # Xcode opens
-   ```
+### Add native platforms (once)
+
+```bash
+npx cap add android
+npx cap add ios        # macOS only
+```
+
+### Sync web build to native projects
+
+```bash
+npm run build
+npx cap sync
+```
+
+### Open in native IDE
+
+```bash
+npx cap open android   # Opens Android Studio
+npx cap open ios       # Opens Xcode (macOS only)
+```
 
 ---
 
-## 🏗️ High‑Level Architecture
+## 🖼️ App Icon & Splash Screen
 
-```mermaid
-flowchart TD
-    subgraph UI[Web / Mobile UI]
-        REACT[React components] --> VITE[Vite dev server / build]
-        VITE --> CAP[Capacitor bridge]
-    end
+1. Prepare two images:
+   - **Icon** – 1024×1024 px PNG (`resources/icon.png`)
+   - **Splash** – 2732×2732 px PNG (`resources/splash.png`)
 
-    subgraph Services[Supabase Services]
-        AUTH[Auth (JWT)]
-        DB[PostgreSQL DB]
-        STORAGE[Storage bucket]
-    end
+2. Place them in the `resources/` folder:
 
-    REACT -->|API calls| SUPABASE[Supabase JS SDK]
-    SUPABASE --> AUTH
-    SUPABASE --> DB
-    SUPABASE --> STORAGE
-
-    CAP -->|Native plugins| ANDROID[Android]
-    CAP -->|Native plugins| IOS[iOS]
-
-    style UI fill:#f9f,stroke:#333,stroke-width:2px
-    style Services fill:#bbf,stroke:#333,stroke-width:2px
+```bash
+mkdir -p resources
+cp path/to/icon.png resources/icon.png
+cp path/to/splash.png resources/splash.png
 ```
 
-- **React** renders the UI and handles routing.
-- **Vite** provides fast HMR for development and bundles the app for production.
-- **Capacitor** acts as a bridge, exposing native APIs (status‑bar, preferences, file system, etc.) to the web code.
-- **Supabase** supplies authentication, a PostgreSQL DB, and object storage for user diaries and media.
+3. Generate platform-specific sizes:
+
+```bash
+npx cap assets generate resources/icon.png --type icon
+npx cap assets generate resources/splash.png --type splash
+```
+
+4. Re-sync:
+
+```bash
+npm run build
+npx cap sync
+```
+
+---
+
+## 🏗️ High-Level Architecture
+
+![EveryDay Diary Architecture](./docs/architecture.svg)
+
+**How it fits together:**
+
+| Layer | Technology | Role |
+|-------|-----------|------|
+| **UI** | React 19 + TailwindCSS | Renders diary entries, navigation, editor |
+| **Editor** | TipTap v2 | Rich-text diary editor |
+| **State** | Zustand v5 | Global app state management |
+| **Routing** | React Router v7 | Client-side routing |
+| **Build** | Vite v6 + TypeScript | Fast dev server, production bundling |
+| **Native Bridge** | Capacitor v7 | Wraps the web app for iOS/Android |
+| **Local DB** | Dexie (IndexedDB) | Offline-first diary storage |
+| **Backend Auth** | Supabase Auth | JWT-based authentication |
+| **Backend DB** | Supabase PostgreSQL | Cloud diary sync & storage |
+| **File Storage** | Supabase Storage | Image & attachment uploads |
 
 ---
 
 ## 📜 Scripts Overview
 
-| Script | What it does |
-|--------|--------------|
-| `dev` | Starts the Vite dev server (`http://localhost:5173`). |
-| `build` | Compiles TypeScript and bundles assets into `dist/`. |
-| `preview` | Serves the production build locally. |
-| `lint` | Runs ESLint checks on the source. |
+| Script | Command | Description |
+|--------|---------|-------------|
+| Dev server | `npm run dev` | Starts Vite at `http://localhost:5173` |
+| Production build | `npm run build` | Compiles TypeScript + bundles assets |
+| Preview build | `npm run preview` | Serves the `dist/` folder locally |
+| Lint | `npm run lint` | Runs ESLint on all source files |
+
+---
+
+## 📁 Project Structure
+
+```
+diary-app/
+├── src/
+│   ├── components/      # Reusable UI components
+│   ├── pages/           # Route-level page components
+│   ├── store/           # Zustand state stores
+│   ├── lib/             # Supabase client, helpers
+│   └── main.tsx         # App entry point
+├── supabase/            # Supabase migrations & config
+├── docs/
+│   └── architecture.svg # Architecture diagram
+├── public/              # Static assets
+├── index.html           # Vite HTML entry
+├── vite.config.ts       # Vite configuration
+├── tailwind.config.js   # Tailwind CSS config
+├── tsconfig.json        # TypeScript config
+└── capacitor.config.ts  # Capacitor configuration
+```
 
 ---
 
 ## 📚 Helpful Links
 
-- **Capacitor docs** – https://capacitorjs.com/docs
-- **Supabase docs** – https://supabase.com/docs
-- **Vite docs** – https://vitejs.dev/guide/
+- [Capacitor Docs](https://capacitorjs.com/docs)
+- [Supabase Docs](https://supabase.com/docs)
+- [Vite Docs](https://vitejs.dev/guide/)
+- [TipTap Docs](https://tiptap.dev/docs)
+- [Zustand Docs](https://zustand-demo.pmnd.rs/)
 
 ---
 
-## 📤 Pushing Changes
-
-```bash
-git add .
-git commit -m "Update README with setup, image generation and architecture"
-git push origin main   # or the branch you are working on
-```
-
----
-
-*Happy coding!*
+*Happy journaling! 📔*
