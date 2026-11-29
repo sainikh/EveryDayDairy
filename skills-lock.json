@@ -1,0 +1,117 @@
+{
+  "version": 2,
+  "skills": {
+    "about-me": {
+      "source": "Mohcen56/ytb-research-skills",
+      "commit": "42a032db9c49612929e79a17aabdf111e2607e30",
+      "sourceType": "github",
+      "skillPath": ".claude/skills/about-me/SKILL.md",
+      "computedHash": "136350951e96fc73a502f6cbdd1ef5e8630948cf52f4ca3e8e8910746ac185a5"
+    },
+    "analyse": {
+      "source": "Mohcen56/ytb-research-skills",
+      "commit": "42a032db9c49612929e79a17aabdf111e2607e30",
+      "sourceType": "github",
+      "skillPath": ".claude/skills/analyse/SKILL.md",
+      "computedHash": "2dc6e64dc08ed5acb4791f6110c47620a5dc0504e8ea81a50eed92b571f8ad7f"
+    },
+    "breakout-detector": {
+      "source": "Mohcen56/ytb-research-skills",
+      "commit": "42a032db9c49612929e79a17aabdf111e2607e30",
+      "sourceType": "github",
+      "skillPath": ".claude/skills/breakout-detector/SKILL.md",
+      "computedHash": "88a1528f5f55623f7fa7a4854f22e4e6d7c69ba11fa2d146116443f48a2350e0"
+    },
+    "bullseye": {
+      "source": "Mohcen56/ytb-research-skills",
+      "commit": "42a032db9c49612929e79a17aabdf111e2607e30",
+      "sourceType": "github",
+      "skillPath": ".claude/skills/bullseye/SKILL.md",
+      "computedHash": "f6a48b3f459cf9febf9765e8e1cf7c4a2434f9974e0b692da9f16603b9ce3d37"
+    },
+    "channel-analysis": {
+      "source": "Mohcen56/ytb-research-skills",
+      "commit": "42a032db9c49612929e79a17aabdf111e2607e30",
+      "sourceType": "github",
+      "skillPath": ".claude/skills/channel-analysis/SKILL.md",
+      "computedHash": "f09abd922c90b39b8ba25fda5ecead49d379d45d8f6f99e1fcd3ceb547abbed4"
+    },
+    "domain-modeling": {
+      "source": "mattpocock/skills",
+      "commit": "bbadaa631c37af594e5a05c9cefacd9956136b18",
+      "sourceType": "github",
+      "skillPath": "skills/engineering/domain-modeling/SKILL.md",
+      "computedHash": "7d4453f798d7785c945972abe0871493caf884fa3ee82725cc71e783de6176ea"
+    },
+    "givemotion": {
+      "source": "givemotion/givemotion",
+      "commit": "43c92907bc398a2cf0053cad331ba6c3ba732ddc",
+      "sourceType": "github",
+      "skillPath": "skills/givemotion/SKILL.md",
+      "computedHash": "57295aadc9b4d161c8bd1aa95526cb0b8fb5c2865c1dca9d0b9cc1015c717315"
+    },
+    "grill-me": {
+      "source": "mattpocock/skills",
+      "commit": "bbadaa631c37af594e5a05c9cefacd9956136b18",
+      "sourceType": "github",
+      "skillPath": "skills/productivity/grill-me/SKILL.md",
+      "computedHash": "ab1acb9fbd9eaee03da254abb8a8de228d1e7a07475fe959da4a5eefa34ea4b9"
+    },
+    "grill-with-docs": {
+      "source": "mattpocock/skills",
+      "commit": "bbadaa631c37af594e5a05c9cefacd9956136b18",
+      "sourceType": "github",
+      "skillPath": "skills/engineering/grill-with-docs/SKILL.md",
+      "computedHash": "02e258f41d210f9b2e7cce9faf62b3c59e8fcebe5d2736369c3cd07d471324f8"
+    },
+    "grilling": {
+      "source": "mattpocock/skills",
+      "commit": "bbadaa631c37af594e5a05c9cefacd9956136b18",
+      "sourceType": "github",
+      "skillPath": "skills/productivity/grilling/SKILL.md",
+      "computedHash": "485451958784497cd4c4dbea13cb5bbb579da58fac0d0e45f3bcb310fab68ac7"
+    },
+    "hook-machine": {
+      "source": "Mohcen56/ytb-research-skills",
+      "commit": "42a032db9c49612929e79a17aabdf111e2607e30",
+      "sourceType": "github",
+      "skillPath": ".claude/skills/hook-machine/SKILL.md",
+      "computedHash": "ae6b4070692b65814d381dd568c4036eed0c140f1039bc8b9d8519da1b6c8138"
+    },
+    "outlier-pulse": {
+      "source": "Mohcen56/ytb-research-skills",
+      "commit": "42a032db9c49612929e79a17aabdf111e2607e30",
+      "sourceType": "github",
+      "skillPath": ".claude/skills/outlier-pulse/SKILL.md",
+      "computedHash": "242539e794f04c3e0c38cab300258a172e2d05ad5ee56196a7758e14f1895e34"
+    },
+    "research": {
+      "source": "Mohcen56/ytb-research-skills",
+      "commit": "42a032db9c49612929e79a17aabdf111e2607e30",
+      "sourceType": "github",
+      "skillPath": ".claude/skills/research/SKILL.md",
+      "computedHash": "edc45757ed0cdcbaeaed3aa36324a2625610dba4d091b246c13ce3ebe1b9035e"
+    },
+    "script": {
+      "source": "Mohcen56/ytb-research-skills",
+      "commit": "42a032db9c49612929e79a17aabdf111e2607e30",
+      "sourceType": "github",
+      "skillPath": ".claude/skills/script/SKILL.md",
+      "computedHash": "c39798041829ab428e3592ad24b56454d892d105709c20568b9be4782a792cf9"
+    },
+    "study": {
+      "source": "Mohcen56/ytb-research-skills",
+      "commit": "42a032db9c49612929e79a17aabdf111e2607e30",
+      "sourceType": "github",
+      "skillPath": ".claude/skills/study/SKILL.md",
+      "computedHash": "5e5f5c07f29b02a54343a17a3ee220d11d7fbc71b2553034df487f70706f35c6"
+    },
+    "video-breakdown": {
+      "source": "Mohcen56/ytb-research-skills",
+      "commit": "42a032db9c49612929e79a17aabdf111e2607e30",
+      "sourceType": "github",
+      "skillPath": ".claude/skills/video-breakdown/SKILL.md",
+      "computedHash": "52ec83df070a8818d9f726e440a9c7b7ffa5aa06cf62bcc31818b02b8d8fd107"
+    }
+  }
+}
