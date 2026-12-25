@@ -1,27 +1,28 @@
 import { useState } from 'react'
 import { useTheme } from '@/contexts/ThemeContext'
-import { db } from '@/lib/db'
-import { useEntriesStore } from '@/stores'
-import { Sun, Moon, Monitor, ChevronRight, Check } from 'lucide-react'
+import { settingsService } from '@/services/settingsService'
+import { getAuthUserMeta } from '@/services/authService'
+import { useEntriesStore, useTemplatesStore } from '@/stores'
+import { useAuthStore } from '@/stores/authStore'
+import { Sun, Moon, Monitor, ChevronRight, Check, LogOut, LogIn } from 'lucide-react'
 
 export default function SettingsPage() {
   const { theme, setTheme } = useTheme()
   const loadEntries = useEntriesStore((s) => s.loadEntries)
+  const loadTemplates = useTemplatesStore((s) => s.loadTemplates)
+  const user = useAuthStore((s) => s.user)
+  const getActiveUserId = useAuthStore((s) => s.getActiveUserId)
+  const signOut = useAuthStore((s) => s.signOut)
+  const exitLocalMode = useAuthStore((s) => s.exitLocalMode)
+
   const [exported, setExported] = useState(false)
   const [confirmDelete, setConfirmDelete] = useState(false)
 
+  const userMeta = user ? getAuthUserMeta(user) : null
+
   const handleExportJson = async () => {
-    const entries = (await db.entries.toArray()).filter((e) => !e.deletedAt)
-    const templates = await db.templates.toArray()
-    const payload = {
-      exportedAt: new Date().toISOString(),
-      version: '0.1.0',
-      entries,
-      templates,
-    }
-    const blob = new Blob([JSON.stringify(payload, null, 2)], {
-      type: 'application/json',
-    })
+    const userId = getActiveUserId()
+    const blob = await settingsService.createExportBlob(userId)
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')
     a.href = url
@@ -38,16 +39,17 @@ export default function SettingsPage() {
       setTimeout(() => setConfirmDelete(false), 4000)
       return
     }
-    await db.entries.clear()
-    await db.templates.clear()
+    const userId = getActiveUserId()
+    await settingsService.clearUserData(userId)
     await loadEntries()
+    await loadTemplates()
     setConfirmDelete(false)
   }
 
   return (
     <div className="flex flex-col h-full overflow-y-auto">
       <header className="px-4 py-4 border-b border-[var(--color-border)]">
-        <h2 className="text-lg font-semibold">Settings</h2>
+        <h2 className="font-display text-2xl font-semibold text-[var(--color-text)]">Settings</h2>
       </header>
 
       <div className="p-4 max-w-xl mx-auto w-full space-y-6">
@@ -95,23 +97,76 @@ export default function SettingsPage() {
           </h3>
           <div className="rounded-xl border border-[var(--color-border)] overflow-hidden">
             <div className="px-4 py-3 text-sm border-b border-[var(--color-border)]">
-              <div className="flex items-center justify-between">
-                <span>Status</span>
-                <span className="text-xs px-2 py-0.5 rounded-full bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 font-medium">
-                  Local Mode
+              <div className="flex items-center justify-between gap-3">
+                {userMeta ? (
+                  <div className="flex items-center gap-3 min-w-0">
+                    {userMeta.avatarUrl ? (
+                      <img
+                        src={userMeta.avatarUrl}
+                        alt={userMeta.displayName}
+                        className="w-9 h-9 rounded-full object-cover flex-shrink-0"
+                        referrerPolicy="no-referrer"
+                      />
+                    ) : (
+                      <div className="w-9 h-9 rounded-full bg-[var(--color-primary-bg)] text-[var(--color-primary)] flex items-center justify-center text-sm font-bold flex-shrink-0">
+                        {userMeta.displayName.charAt(0).toUpperCase()}
+                      </div>
+                    )}
+                    <div className="min-w-0">
+                      <p className="font-medium truncate">{userMeta.displayName}</p>
+                      <p className="text-xs text-[var(--color-text-secondary)] truncate">
+                        {userMeta.email}
+                      </p>
+                    </div>
+                  </div>
+                ) : (
+                  <span>Status</span>
+                )}
+
+                <span
+                  className={`text-xs px-2 py-0.5 rounded-full font-medium flex-shrink-0 ${
+                    userMeta
+                      ? 'bg-[var(--color-primary-bg)] text-[var(--color-primary)]'
+                      : 'bg-[var(--color-success-bg)] text-[var(--color-success)]'
+                  }`}
+                >
+                  {userMeta ? 'Cloud Synced' : 'Local Mode'}
                 </span>
               </div>
-              <p className="text-xs text-[var(--color-text-secondary)] mt-1">
-                Your diary is saved locally. Sign up to sync across devices.
-              </p>
+              {!userMeta && (
+                <p className="text-xs text-[var(--color-text-secondary)] mt-1">
+                  Your diary is saved locally. Sign in with Google to sync across devices.
+                </p>
+              )}
             </div>
-            <button className="w-full flex items-center justify-between px-4 py-3 text-sm hover:bg-[var(--color-surface-hover)] transition-colors border-b border-[var(--color-border)]">
-              <span>Sign up / Log in</span>
-              <ChevronRight size={16} className="text-[var(--color-text-secondary)]" />
-            </button>
+
+            {userMeta ? (
+              <button
+                onClick={() => void signOut()}
+                className="w-full flex items-center justify-between px-4 py-3 text-sm hover:bg-[var(--color-surface-hover)] transition-colors border-b border-[var(--color-border)]"
+              >
+                <span className="flex items-center gap-2">
+                  <LogOut size={16} />
+                  Sign out
+                </span>
+                <ChevronRight size={16} className="text-[var(--color-text-secondary)]" />
+              </button>
+            ) : (
+              <button
+                onClick={exitLocalMode}
+                className="w-full flex items-center justify-between px-4 py-3 text-sm text-[var(--color-primary)] font-medium hover:bg-[var(--color-surface-hover)] transition-colors border-b border-[var(--color-border)]"
+              >
+                <span className="flex items-center gap-2">
+                  <LogIn size={16} />
+                  Sign in with Google / Account
+                </span>
+                <ChevronRight size={16} />
+              </button>
+            )}
+
             <button
               onClick={handleExportJson}
-              className="w-full flex items-center justify-between px-4 py-3 text-sm hover:bg-[var(--color-surface-hover)] transition-colors border-b border-[var(--color-border)]"
+              className="w-full flex items-center justify-between px-4 py-3 text-sm hover:bg-[var(--color-surface-hover)] transition-colors"
             >
               <span>{exported ? 'Exported JSON!' : 'Export Data (JSON)'}</span>
               {exported ? (
@@ -119,10 +174,6 @@ export default function SettingsPage() {
               ) : (
                 <ChevronRight size={16} className="text-[var(--color-text-secondary)]" />
               )}
-            </button>
-            <button className="w-full flex items-center justify-between px-4 py-3 text-sm hover:bg-[var(--color-surface-hover)] transition-colors">
-              <span>Reminders</span>
-              <ChevronRight size={16} className="text-[var(--color-text-secondary)]" />
             </button>
           </div>
         </section>
@@ -132,14 +183,14 @@ export default function SettingsPage() {
           <h3 className="text-sm font-semibold text-[var(--color-text-secondary)] uppercase tracking-wider mb-3">
             Danger Zone
           </h3>
-          <div className="rounded-xl border border-red-200 dark:border-red-900 overflow-hidden">
+          <div className="rounded-xl border border-[var(--color-danger)]/40 overflow-hidden">
             <button
               onClick={handleDeleteAll}
-              className="w-full flex items-center justify-between px-4 py-3 text-sm text-[var(--color-danger)] hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
+              className="w-full flex items-center justify-between px-4 py-3 text-sm text-[var(--color-danger)] hover:bg-[var(--color-danger-bg)] transition-colors"
             >
               <span>
                 {confirmDelete
-                  ? 'Click again to permanently delete all local data'
+                  ? 'Click again to permanently delete all your data'
                   : 'Delete All Data'}
               </span>
               <ChevronRight size={16} />

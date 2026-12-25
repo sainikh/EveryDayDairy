@@ -1,37 +1,61 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --color-bg: #ffffff;
-  --color-surface: #f8fafc;
-  --color-surface-hover: #f1f5f9;
-  --color-border: #e2e8f0;
-  --color-text: #0f172a;
-  --color-text-secondary: #64748b;
-  --color-primary: #7e22ce;
-  --color-primary-light: #a855f7;
-  --color-primary-bg: #faf5ff;
-  --color-success: #16a34a;
-  --color-danger: #dc2626;
+  color-scheme: light;
+  --color-bg: #6b452d;
+  --color-surface: #f5efe3;
+  --color-surface-hover: #e9dfce;
+  --color-border: #d8c8ad;
+  --color-text: #203c64;
+  --color-text-secondary: #65758a;
+  --color-primary: #315f98;
+  --color-primary-light: #5684bd;
+  --color-primary-bg: #e1ebf7;
+  --color-on-primary: #ffffff;
+  --color-paper: #fffdf8;
+  --color-ink: #244b7d;
+  --color-success: #527b57;
+  --color-success-bg: #e1eee1;
+  --color-danger: #b64f4f;
+  --color-danger-bg: #f5e3df;
+  --color-warning: #a36b28;
+  --color-warning-bg: #f5ead3;
+  --color-warning-border: #ddc18e;
+  --color-highlight: #684f18;
+  --color-highlight-bg: #f3df9d;
+  --color-shadow: 44 29 17;
   --safe-area-top: env(safe-area-inset-top, 0px);
   --safe-area-bottom: env(safe-area-inset-bottom, 0px);
 }
 
 .dark {
-  --color-bg: #0f172a;
-  --color-surface: #1e293b;
-  --color-surface-hover: #334155;
-  --color-border: #334155;
-  --color-text: #f1f5f9;
-  --color-text-secondary: #94a3b8;
-  --color-primary: #a855f7;
-  --color-primary-light: #c084fc;
-  --color-primary-bg: #1e1030;
-  --color-success: #22c55e;
-  --color-danger: #ef4444;
+  color-scheme: dark;
+  --color-bg: #422b1d;
+  --color-surface: #342920;
+  --color-surface-hover: #49372a;
+  --color-border: #70543a;
+  --color-text: #f5ecdd;
+  --color-text-secondary: #c2b199;
+  --color-primary: #9fc5f3;
+  --color-primary-light: #c1d7f5;
+  --color-primary-bg: #2c4260;
+  --color-on-primary: #1d3452;
+  --color-paper: #fffdf8;
+  --color-ink: #244b7d;
+  --color-success: #9fc99f;
+  --color-success-bg: #304735;
+  --color-danger: #f0a39a;
+  --color-danger-bg: #512d2b;
+  --color-warning: #e7bb74;
+  --color-warning-bg: #4e3a22;
+  --color-warning-border: #806036;
+  --color-highlight: #684f18;
+  --color-highlight-bg: #f3df9d;
+  --color-shadow: 20 13 7;
 }
 
 * {
@@ -49,11 +73,355 @@ html, body, #root {
 body {
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
   background-color: var(--color-bg);
+  background-image: linear-gradient(rgb(38 24 15 / 0.14), rgb(38 24 15 / 0.14)), url('./assets/wood-desk-texture.png');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
   color: var(--color-text);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   padding-top: var(--safe-area-top);
   padding-bottom: var(--safe-area-bottom);
+}
+
+.font-display {
+  font-family: 'Cormorant Garamond', Georgia, Cambria, serif;
+  letter-spacing: 0.025em;
+}
+
+.app-card {
+  border: 1px solid color-mix(in srgb, var(--color-primary) 20%, var(--color-border));
+  box-shadow: 0 18px 48px rgb(var(--color-shadow) / 0.13);
+}
+
+.editor-highlight-chip {
+  background: var(--color-highlight-bg);
+  color: var(--color-highlight);
+}
+
+.paper-sheet {
+  background-color: var(--color-paper);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 2.05rem,
+    rgb(76 112 157 / 0.13) 2.1rem
+  );
+  border: 1px solid #e5ddce;
+  box-shadow: 0 10px 28px rgb(var(--color-shadow) / 0.25);
+}
+
+.calendar-board {
+  position: relative;
+  overflow: visible;
+  padding: 0.9rem 1rem 1rem;
+  border: 1px solid #d7c7ad;
+  border-radius: 1rem;
+  background: linear-gradient(155deg, #fffefb, #f6f0e4);
+  box-shadow: 0 16px 30px rgb(29 20 13 / 0.38), 0 3px 0 #d3c4ac, inset 0 0 0 5px rgb(255 255 255 / 0.48);
+}
+
+.calendar-binding {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  height: 1.55rem;
+  margin: -1.4rem 0 0.55rem;
+}
+
+.calendar-binding span {
+  justify-self: center;
+  width: 0.8rem;
+  height: 1.55rem;
+  border: 3px solid #aeb4bb;
+  border-bottom: 0;
+  border-radius: 0.65rem 0.65rem 0 0;
+  background: linear-gradient(90deg, #7d858e, #e4e6e7 48%, #8b9299);
+  box-shadow: 1px 1px 2px rgb(29 20 13 / 0.28);
+}
+
+.journal-spread {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: min(100%, 72rem);
+  min-height: min(70vh, 680px);
+  margin: 1rem auto 1.5rem;
+  border: 1px solid #bca889;
+  border-radius: 1rem;
+  background: #eee4d2;
+  box-shadow: 0 24px 48px rgb(25 16 10 / 0.42), 0 5px 0 #a88c69;
+  isolation: isolate;
+}
+
+.journal-page {
+  position: relative;
+  min-width: 0;
+  padding: clamp(1.25rem, 3vw, 2.75rem);
+  background-color: #fffaf0;
+  background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 2.35rem, rgb(94 125 155 / 0.13) 2.4rem);
+  color: #233e63;
+}
+
+.journal-left-page {
+  border-radius: 1rem 0 0 1rem;
+  box-shadow: inset -12px 0 18px -18px rgb(41 27 17 / 0.65);
+}
+
+.journal-right-page {
+  border-radius: 0 1rem 1rem 0;
+  box-shadow: inset 12px 0 18px -18px rgb(41 27 17 / 0.65);
+}
+
+.journal-spread::after {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1.1rem;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, rgb(106 77 48 / 0.04), rgb(89 63 39 / 0.25), rgb(255 255 255 / 0.55), rgb(89 63 39 / 0.18));
+  content: '';
+  pointer-events: none;
+}
+
+.journal-coils {
+  position: absolute;
+  z-index: 2;
+  top: 0.65rem;
+  bottom: 0.65rem;
+  left: 50%;
+  display: grid;
+  width: 1.3rem;
+  transform: translateX(-50%);
+  grid-template-rows: repeat(9, 1fr);
+  align-items: center;
+  pointer-events: none;
+}
+
+.journal-coils span {
+  width: 1.15rem;
+  height: 1.8rem;
+  border: 3px solid #7c8185;
+  border-radius: 1rem;
+  background: linear-gradient(90deg, #777e84, #ece9e3 48%, #777e84);
+  box-shadow: 1px 2px 3px rgb(31 22 15 / 0.3);
+}
+
+.journal-kicker {
+  color: #9b6747;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.journal-handwriting {
+  max-width: 15ch;
+  margin-top: 1.5rem;
+  color: #234a7b;
+  font-family: 'Caveat', 'Segoe Print', cursive;
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 600;
+  line-height: 0.95;
+  transform: rotate(-2deg);
+}
+
+.journal-rule {
+  width: 62%;
+  height: 2px;
+  margin: 1.6rem 0 1.2rem;
+  background: #c78a59;
+  transform: rotate(-2deg);
+}
+
+.journal-copy {
+  max-width: 28ch;
+  color: #315274;
+  font-family: 'Caveat', 'Segoe Print', cursive;
+  font-size: clamp(1.2rem, 2vw, 1.65rem);
+  line-height: 1.35;
+}
+
+.journal-sticky-note {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: fit-content;
+  max-width: 90%;
+  margin: 2rem 0 0 auto;
+  padding: 0.8rem 1rem;
+  transform: rotate(2deg);
+  background: #f5dba0;
+  color: #73521c;
+  box-shadow: 0 5px 10px rgb(56 39 20 / 0.18);
+  font-family: 'Caveat', 'Segoe Print', cursive;
+  font-size: 1.2rem;
+}
+
+.journal-bottom-note {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 2rem;
+  color: #a57c61;
+  font-family: 'Caveat', 'Segoe Print', cursive;
+  font-size: 1.1rem;
+  transform: rotate(-4deg);
+}
+
+.journal-template-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+
+.journal-blank-choice,
+.journal-template-card {
+  display: flex;
+  min-width: 0;
+  align-items: flex-start;
+  gap: 0.7rem;
+  padding: 0.8rem;
+  border: 1px solid #d7c8af;
+  border-radius: 0.3rem;
+  box-shadow: 0 3px 6px rgb(48 34 20 / 0.12);
+  text-align: left;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.journal-blank-choice {
+  width: 100%;
+  margin-bottom: 0.8rem;
+  background: #dceafa;
+  color: #315f98;
+}
+
+.journal-template-card:hover,
+.journal-blank-choice:hover {
+  transform: translateY(-2px) rotate(-0.4deg);
+  box-shadow: 0 7px 12px rgb(48 34 20 / 0.18);
+}
+
+.journal-choice-icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+}
+
+.calendar-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-bottom: 0.4rem;
+  border-bottom: 1px solid #d7c7ad;
+  color: #52647d;
+}
+
+.timeline-calendar-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.5rem;
+  height: clamp(320px, 58vh, 620px);
+}
+
+.calendar-day {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+  overflow: hidden;
+  padding: clamp(0.35rem, 0.8vw, 0.75rem);
+  background: var(--color-paper);
+  border-color: var(--color-border);
+  color: var(--color-ink);
+  box-shadow: 0 2px 5px rgb(var(--color-shadow) / 0.12);
+}
+
+.calendar-day:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 12px rgb(var(--color-shadow) / 0.18);
+}
+
+.calendar-day-number {
+  font-size: clamp(0.8rem, 1.1vw, 1rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.calendar-entry-note {
+  display: -webkit-box;
+  overflow: hidden;
+  width: 100%;
+  font-family: 'Caveat', 'Segoe Print', cursive;
+  font-size: clamp(0.72rem, 1vw, 1rem);
+  font-weight: 600;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+@media (max-width: 640px) {
+  .journal-spread {
+    display: block;
+    margin-top: 1.2rem;
+    padding-top: 0.9rem;
+  }
+
+  .journal-spread::after {
+    display: none;
+  }
+
+  .journal-coils {
+    top: 0.1rem;
+    right: 0.4rem;
+    bottom: auto;
+    left: 0.4rem;
+    width: auto;
+    height: 1.2rem;
+    transform: none;
+    grid-template-columns: repeat(9, 1fr);
+    grid-template-rows: none;
+  }
+
+  .journal-coils span {
+    justify-self: center;
+    width: 1.35rem;
+    height: 0.9rem;
+  }
+
+  .journal-left-page {
+    min-height: 17rem;
+    border-radius: 1rem 1rem 0 0;
+  }
+
+  .journal-right-page {
+    border-top: 1px solid #d7c8af;
+    border-radius: 0 0 1rem 1rem;
+  }
+
+  .journal-template-list {
+    grid-template-columns: 1fr;
+  }
+
+  .timeline-calendar-days {
+    gap: 0.25rem;
+    height: clamp(330px, 52vh, 480px);
+  }
+}
+
+::selection {
+  background: var(--color-highlight-bg);
+  color: var(--color-highlight);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary-light);
+  outline-offset: 2px;
 }
 
 /* ── TipTap Editor Styles ── */
@@ -62,9 +430,10 @@ body {
   outline: none;
   min-height: 300px;
   padding: 1rem;
-  font-size: 1rem;
-  line-height: 1.75;
-  color: var(--color-text);
+  font-family: 'Caveat', 'Segoe Print', cursive;
+  font-size: 1.45rem;
+  line-height: 2.05rem;
+  color: var(--color-ink);
 }
 
 .tiptap > * + * {

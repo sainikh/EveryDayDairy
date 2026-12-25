@@ -5,8 +5,11 @@ import {
   Search,
   LayoutTemplate,
   Settings,
+  LogIn,
 } from 'lucide-react'
-import type { TabId } from '@/types'
+import type { TabId } from '@/domain/navigation'
+import { useAuthStore } from '@/stores/authStore'
+import { getAuthUserMeta } from '@/services/authService'
 
 const tabs: Array<{ id: TabId; label: string; icon: typeof BookOpen; path: string }> = [
   { id: 'today', label: 'Today', icon: BookOpen, path: '/' },
@@ -19,6 +22,9 @@ const tabs: Array<{ id: TabId; label: string; icon: typeof BookOpen; path: strin
 export default function Layout() {
   const location = useLocation()
   const navigate = useNavigate()
+  const user = useAuthStore((s) => s.user)
+  const exitLocalMode = useAuthStore((s) => s.exitLocalMode)
+  const userMeta = user ? getAuthUserMeta(user) : null
 
   const activeTab = tabs.find(
     (t) =>
@@ -31,7 +37,7 @@ export default function Layout() {
       {/* ── Desktop Sidebar ── */}
       <aside className="hidden md:flex flex-col w-64 border-r border-[var(--color-border)] bg-[var(--color-surface)]">
         <div className="p-6">
-          <h1 className="text-xl font-bold text-[var(--color-primary)] flex items-center gap-2">
+          <h1 className="font-display text-2xl font-semibold text-[var(--color-primary)] flex items-center gap-2">
             <BookOpen size={24} />
             EveryDay Diary
           </h1>
@@ -60,8 +66,41 @@ export default function Layout() {
             )
           })}
         </nav>
-        <div className="p-4 border-t border-[var(--color-border)]">
-          <p className="text-xs text-[var(--color-text-secondary)]">
+        <div className="p-4 border-t border-[var(--color-border)] space-y-2">
+          {userMeta ? (
+            <button
+              onClick={() => navigate('/settings')}
+              className="w-full flex items-center gap-2.5 p-2 rounded-lg hover:bg-[var(--color-surface-hover)] transition-colors text-left"
+            >
+              {userMeta.avatarUrl ? (
+                <img
+                  src={userMeta.avatarUrl}
+                  alt={userMeta.displayName}
+                  className="w-8 h-8 rounded-full object-cover flex-shrink-0"
+                  referrerPolicy="no-referrer"
+                />
+              ) : (
+                <div className="w-8 h-8 rounded-full bg-[var(--color-primary-bg)] text-[var(--color-primary)] flex items-center justify-center text-xs font-bold flex-shrink-0">
+                  {userMeta.displayName.charAt(0).toUpperCase()}
+                </div>
+              )}
+              <div className="min-w-0 flex-1">
+                <p className="text-xs font-semibold truncate">{userMeta.displayName}</p>
+                <p className="text-[11px] text-[var(--color-text-secondary)] truncate">
+                  {userMeta.email ?? 'Synced'}
+                </p>
+              </div>
+            </button>
+          ) : (
+            <button
+              onClick={exitLocalMode}
+              className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-lg bg-[var(--color-primary-bg)] text-[var(--color-primary)] text-xs font-medium hover:opacity-90 transition-opacity"
+            >
+              <LogIn size={14} />
+              <span>Sign in with Google</span>
+            </button>
+          )}
+          <p className="text-[11px] text-[var(--color-text-secondary)] px-1">
             EveryDay Diary v0.1.0
           </p>
         </div>

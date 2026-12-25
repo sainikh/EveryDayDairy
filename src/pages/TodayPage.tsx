@@ -29,7 +29,7 @@ export default function TodayPage() {
     } else {
       setShowTemplatePicker(false)
     }
-  }, [currentEntry?.id]) // only when entry id changes
+  }, [currentEntry])
 
   const handleEditorUpdate = useCallback(
     (json: object, text: string) => {
@@ -122,7 +122,7 @@ export default function TodayPage() {
           {!isToday && (
             <button
               onClick={() => setCurrentDate(new Date().toLocaleDateString('en-CA'))}
-              className="px-3 py-1.5 text-xs font-medium rounded-lg bg-[var(--color-primary)] text-white hover:opacity-90 transition-opacity"
+              className="px-3 py-1.5 text-xs font-medium rounded-lg bg-[var(--color-primary)] text-[var(--color-on-primary)] hover:brightness-110 transition"
             >
               Today
             </button>

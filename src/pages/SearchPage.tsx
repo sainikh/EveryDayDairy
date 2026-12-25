@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { format } from 'date-fns'
 import { Search, FileText, X } from 'lucide-react'
 import { useEntriesStore } from '@/stores'
-import type { DiaryEntry } from '@/types'
+import type { DiaryEntry } from '@/domain/entry'
 
 export default function SearchPage() {
   const navigate = useNavigate()

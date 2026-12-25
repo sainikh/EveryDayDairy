@@ -87,7 +87,7 @@ export default function DiaryEditor({
   if (!editor) return null
 
   return (
-    <div className="flex flex-col flex-1">
+    <div className="paper-sheet m-3 flex flex-col flex-1 overflow-hidden rounded-xl">
       <EditorToolbar editor={editor} />
       <div className="editor-scroll-container">
         <EditorContent editor={editor} />
@@ -126,7 +126,7 @@ function EditorToolbar({ editor }: { editor: Editor }) {
   )
 
   return (
-    <div className="flex items-center gap-0.5 px-3 py-2 border-b border-[var(--color-border)] bg-[var(--color-surface)] overflow-x-auto flex-shrink-0">
+    <div className="editor-toolbar flex items-center gap-0.5 px-3 py-2 border-b border-[var(--color-border)] bg-[var(--color-surface)] overflow-x-auto flex-shrink-0">
       {/* Headings */}
       {btn(
         editor.isActive('heading', { level: 1 }),
@@ -177,7 +177,7 @@ function EditorToolbar({ editor }: { editor: Editor }) {
       {btn(
         editor.isActive('highlight'),
         () => editor.chain().focus().toggleHighlight().run(),
-        <span className="bg-yellow-200 dark:bg-yellow-700 px-1 rounded">H</span>,
+        <span className="editor-highlight-chip px-1 rounded">H</span>,
         'Highlight',
       )}
 

@@ -11,7 +11,7 @@ import {
   FileText,
   Trash2,
 } from 'lucide-react'
-import type { DiaryTemplate } from '@/types'
+import type { DiaryTemplate } from '@/domain/template'
 
 const iconMap: Record<string, typeof BookOpen> = {
   'book-open': BookOpen,
@@ -37,7 +37,7 @@ export default function TemplatesPage() {
   return (
     <div className="flex flex-col h-full overflow-y-auto">
       <header className="px-4 py-4 border-b border-[var(--color-border)]">
-        <h2 className="text-lg font-semibold">Templates</h2>
+        <h2 className="font-display text-2xl font-semibold text-[var(--color-text)]">Templates</h2>
         <p className="text-sm text-[var(--color-text-secondary)] mt-1">
           Start each day with a template that fits your style
         </p>
@@ -112,7 +112,7 @@ function TemplateCard({
                   e.stopPropagation()
                   onDelete()
                 }}
-                className="opacity-0 group-hover:opacity-100 p-1 rounded text-[var(--color-danger)] hover:bg-red-50 dark:hover:bg-red-900/20 transition-all"
+                className="opacity-0 group-hover:opacity-100 p-1 rounded text-[var(--color-danger)] hover:bg-[var(--color-danger-bg)] transition-all"
                 title="Delete template"
               >
                 <Trash2 size={14} />

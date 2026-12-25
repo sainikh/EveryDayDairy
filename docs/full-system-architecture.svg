@@ -1,0 +1,199 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 900" width="1400" height="900" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arr-purple" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#7e22ce"/>
+    </marker>
+    <marker id="arr-blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-green" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arr-amber" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-red" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1400" height="900" fill="#f8fafc" rx="14"/>
+
+  <!-- Main Title -->
+  <text x="700" y="42" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">EveryDay Diary — Full End-to-End Architecture (OAuth, Storage, Retrieval &amp; Scaling)</text>
+  <text x="700" y="66" text-anchor="middle" font-size="13" fill="#475569">Per-user isolation via Google OAuth + JWT + Postgres RLS + Object Storage + Offline-First Cache</text>
+
+  <!-- ══════════════════════ SECTION 1: GOOGLE OAUTH FLOW ══════════════════════ -->
+  <rect x="30" y="86" width="1340" height="150" rx="12" fill="#faf5ff" stroke="#a855f7" stroke-width="2"/>
+  <text x="50" y="112" font-size="14" font-weight="700" fill="#7e22ce">1. AUTHENTICATION FLOW (Google OAuth 2.0 + JWT Session)</text>
+
+  <!-- Step A: User Browser -->
+  <rect x="55" y="128" width="230" height="88" rx="10" fill="#ffffff" stroke="#7e22ce" stroke-width="1.8"/>
+  <text x="170" y="152" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Browser / App</text>
+  <text x="170" y="172" text-anchor="middle" font-size="11.5" fill="#475569">AuthScreen.tsx</text>
+  <text x="170" y="190" text-anchor="middle" font-size="11.5" fill="#7e22ce">Click "Continue with Google"</text>
+
+  <!-- Arrow 1 -->
+  <line x1="285" y1="172" x2="365" y2="172" stroke="#7e22ce" stroke-width="2" marker-end="url(#arr-purple)"/>
+  <text x="325" y="162" text-anchor="middle" font-size="10.5" font-weight="600" fill="#7e22ce">OAuth</text>
+
+  <!-- Step B: Google OAuth -->
+  <rect x="370" y="128" width="240" height="88" rx="10" fill="#ffffff" stroke="#4285f4" stroke-width="1.8"/>
+  <text x="490" y="152" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Google OAuth 2.0</text>
+  <text x="490" y="172" text-anchor="middle" font-size="11.5" fill="#475569">User picks Google Account</text>
+  <text x="490" y="190" text-anchor="middle" font-size="11.5" fill="#2563eb">Returns Auth Code to Callback</text>
+
+  <!-- Arrow 2 -->
+  <line x1="610" y1="172" x2="690" y2="172" stroke="#7e22ce" stroke-width="2" marker-end="url(#arr-purple)"/>
+  <text x="650" y="162" text-anchor="middle" font-size="10.5" font-weight="600" fill="#7e22ce">Verify</text>
+
+  <!-- Step C: Supabase Auth -->
+  <rect x="695" y="128" width="280" height="88" rx="10" fill="#ffffff" stroke="#7e22ce" stroke-width="1.8"/>
+  <text x="835" y="152" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Supabase Auth (GoTrue)</text>
+  <text x="835" y="172" text-anchor="middle" font-size="11.5" fill="#475569">Creates/updates auth.users row</text>
+  <text x="835" y="190" text-anchor="middle" font-size="11.5" fill="#16a34a">Issues signed JWT (sub = user_id)</text>
+
+  <!-- Arrow 3 -->
+  <line x1="975" y1="172" x2="1055" y2="172" stroke="#16a34a" stroke-width="2" marker-end="url(#arr-green)"/>
+  <text x="1015" y="162" text-anchor="middle" font-size="10.5" font-weight="600" fill="#16a34a">Trigger</text>
+
+  <!-- Step D: Auto Profile + Local Migration -->
+  <rect x="1060" y="128" width="285" height="88" rx="10" fill="#ffffff" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="1202" y="152" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Session Ready</text>
+  <text x="1202" y="172" text-anchor="middle" font-size="11.5" fill="#475569">handle_new_user() → public.profiles</text>
+  <text x="1202" y="190" text-anchor="middle" font-size="11.5" fill="#475569">migrateLocalDataToUser() syncs notes</text>
+
+  <!-- ══════════════════════ SECTION 2: CLIENT + GATEWAY / SCALING ══════════════════════ -->
+  <!-- Left: Client Layer -->
+  <rect x="30" y="256" width="430" height="295" rx="12" fill="#ecfdf5" stroke="#16a34a" stroke-width="2"/>
+  <text x="50" y="282" font-size="14" font-weight="700" fill="#15803d">2. CLIENT LAYER (React + Offline-First)</text>
+
+  <rect x="55" y="298" width="380" height="72" rx="10" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="245" y="320" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">TipTap Editor + 500 ms Debounce</text>
+  <text x="245" y="340" text-anchor="middle" font-size="11.5" fill="#475569">Batches rapid typing into 1 save call (DiaryEditor.tsx)</text>
+  <text x="245" y="357" text-anchor="middle" font-size="11.5" fill="#475569">Prevents self-inflicted API bursts while typing</text>
+
+  <rect x="55" y="384" width="380" height="68" rx="10" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="245" y="406" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Zustand Stores + diaryRepository</text>
+  <text x="245" y="425" text-anchor="middle" font-size="11.5" fill="#475569">Reads local cache in 0 ms · Updates UI optimistically</text>
+  <text x="245" y="442" text-anchor="middle" font-size="11.5" fill="#475569">Attaches JWT token to every Supabase request</text>
+
+  <rect x="55" y="466" width="380" height="68" rx="10" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="245" y="488" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Dexie (IndexedDB Local Cache)</text>
+  <text x="245" y="507" text-anchor="middle" font-size="11.5" fill="#475569">Scoped by userId · Works 100% offline</text>
+  <text x="245" y="524" text-anchor="middle" font-size="11.5" fill="#475569">Tracks syncStatus: 'pending' → 'synced'</text>
+
+  <!-- Center: Security, Rate Limiting & Scaling Gateway -->
+  <rect x="490" y="256" width="420" height="295" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+  <text x="510" y="282" font-size="14" font-weight="700" fill="#b45309">3. SECURITY, RATE LIMITING &amp; SCALING</text>
+
+  <rect x="515" y="298" width="370" height="76" rx="10" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="700" y="320" text-anchor="middle" font-size="13" font-weight="700" fill="#b91c1c">Edge WAF + API Rate Limiting</text>
+  <text x="700" y="340" text-anchor="middle" font-size="11.5" fill="#475569">Cloudflare + Supabase API Gateway throttle attacker</text>
+  <text x="700" y="357" text-anchor="middle" font-size="11.5" fill="#475569">floods (HTTP 429) before requests hit Postgres</text>
+
+  <rect x="515" y="388" width="370" height="70" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+  <text x="700" y="410" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">PostgREST + JWT Verification</text>
+  <text x="700" y="429" text-anchor="middle" font-size="11.5" fill="#475569">Validates JWT signature on every API call</text>
+  <text x="700" y="446" text-anchor="middle" font-size="11.5" fill="#475569">Sets auth.uid() for Postgres Row Level Security</text>
+
+  <rect x="515" y="470" width="370" height="64" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+  <text x="700" y="492" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Supavisor Connection Pooler</text>
+  <text x="700" y="511" text-anchor="middle" font-size="11.5" fill="#475569">Multiplexes 1,000s of concurrent user requests safely</text>
+  <text x="700" y="526" text-anchor="middle" font-size="11.5" fill="#475569">onto pooled Postgres connections (no exhaustion)</text>
+
+  <!-- Right: Attacker / Traffic Box -->
+  <rect x="940" y="256" width="430" height="295" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+  <text x="960" y="282" font-size="14" font-weight="700" fill="#b91c1c">HOW ATTACKS &amp; CONCURRENCY ARE HANDLED</text>
+
+  <rect x="965" y="300" width="380" height="72" rx="10" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="1155" y="322" text-anchor="middle" font-size="12.5" font-weight="700" fill="#991b1b">Attacker Floods API Directly (Bypassing UI)</text>
+  <text x="1155" y="341" text-anchor="middle" font-size="11.5" fill="#475569">Blocked at Edge WAF / Gateway (429 Too Many Requests)</text>
+  <text x="1155" y="358" text-anchor="middle" font-size="11.5" fill="#475569">Unauthenticated requests rejected (401/403 RLS)</text>
+
+  <rect x="965" y="384" width="380" height="72" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="1155" y="406" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e40af">Cross-User Data Access Attempt</text>
+  <text x="1155" y="425" text-anchor="middle" font-size="11.5" fill="#475569">Postgres RLS: USING (auth.uid() = user_id)</text>
+  <text x="1155" y="442" text-anchor="middle" font-size="11.5" fill="#475569">Zero rows returned even if query is tampered with</text>
+
+  <rect x="965" y="468" width="380" height="66" rx="10" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="1155" y="490" text-anchor="middle" font-size="12.5" font-weight="700" fill="#15803d">Payload &amp; Concurrency Guardrails</text>
+  <text x="1155" y="509" text-anchor="middle" font-size="11.5" fill="#475569">CHECK limits (title &lt;= 500, file &lt;= 10 MB)</text>
+  <text x="1155" y="524" text-anchor="middle" font-size="11.5" fill="#475569">Unique index prevents duplicate daily entries</text>
+
+  <!-- Arrows between Client & Gateway -->
+  <line x1="460" y1="400" x2="490" y2="400" stroke="#d97706" stroke-width="2.5" marker-end="url(#arr-amber)"/>
+  <line x1="940" y1="336" x2="910" y2="336" stroke="#dc2626" stroke-width="2.5" marker-end="url(#arr-red)"/>
+
+  <!-- ══════════════════════ SECTION 4: DATABASE & OBJECT STORAGE ══════════════════════ -->
+  <!-- Left/Center: PostgreSQL -->
+  <rect x="30" y="576" width="880" height="295" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="50" y="602" font-size="14" font-weight="700" fill="#1d4ed8">4. POSTGRESQL DATABASE (Structured Data + RLS + Full-Text Search)</text>
+
+  <!-- Table: profiles -->
+  <rect x="55" y="620" width="195" height="230" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="152" y="644" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">public.profiles</text>
+  <line x1="65" y1="654" x2="240" y2="654" stroke="#e2e8f0"/>
+  <text x="70" y="674" font-size="11.5" fill="#334155">PK user_id (uuid)</text>
+  <text x="70" y="694" font-size="11.5" fill="#334155">display_name</text>
+  <text x="70" y="714" font-size="11.5" fill="#334155">timezone</text>
+  <text x="70" y="734" font-size="11.5" fill="#334155">default_template_id</text>
+  <text x="70" y="754" font-size="11.5" fill="#334155">reminder_time</text>
+  <text x="70" y="774" font-size="11.5" fill="#334155">plan</text>
+  <text x="70" y="810" font-size="10.5" font-weight="600" fill="#2563eb">RLS: auth.uid() = user_id</text>
+
+  <!-- Table: entries -->
+  <rect x="268" y="620" width="235" height="230" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="385" y="644" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">public.entries</text>
+  <line x1="278" y1="654" x2="493" y2="654" stroke="#e2e8f0"/>
+  <text x="283" y="674" font-size="11.5" fill="#334155">PK id (uuid) · FK user_id</text>
+  <text x="283" y="694" font-size="11.5" fill="#334155">entry_date · title (max 500)</text>
+  <text x="283" y="714" font-size="11.5" fill="#334155">content (JSONB TipTap tree)</text>
+  <text x="283" y="734" font-size="11.5" fill="#334155">content_text · version (int)</text>
+  <text x="283" y="754" font-size="11.5" fill="#334155">search_vector (tsvector GIN)</text>
+  <text x="283" y="774" font-size="11.5" fill="#334155">deleted_at (soft delete)</text>
+  <text x="283" y="810" font-size="10.5" font-weight="600" fill="#2563eb">Indexes: (user_id, entry_date)</text>
+  <text x="283" y="828" font-size="10.5" font-weight="600" fill="#2563eb">+ GIN(search_vector)</text>
+
+  <!-- Table: attachments -->
+  <rect x="521" y="620" width="190" height="230" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="616" y="644" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">public.attachments</text>
+  <line x1="531" y1="654" x2="701" y2="654" stroke="#e2e8f0"/>
+  <text x="536" y="674" font-size="11.5" fill="#334155">PK id · FK user_id</text>
+  <text x="536" y="694" font-size="11.5" fill="#334155">FK entry_id (cascade)</text>
+  <text x="536" y="714" font-size="11.5" fill="#334155">bucket_id ('diary-media')</text>
+  <text x="536" y="734" font-size="11.5" fill="#334155">storage_path (unique)</text>
+  <text x="536" y="754" font-size="11.5" fill="#334155">mime_type · size_bytes</text>
+  <text x="536" y="792" font-size="10.5" font-weight="600" fill="#16a34a">Metadata ONLY (~200 B)</text>
+  <text x="536" y="810" font-size="10.5" font-weight="600" fill="#dc2626">NO binary blobs in DB</text>
+
+  <!-- Table: templates -->
+  <rect x="729" y="620" width="160" height="230" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="809" y="644" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">public.templates</text>
+  <line x1="739" y1="654" x2="879" y2="654" stroke="#e2e8f0"/>
+  <text x="744" y="674" font-size="11.5" fill="#334155">PK id (uuid)</text>
+  <text x="744" y="694" font-size="11.5" fill="#334155">FK owner_id</text>
+  <text x="744" y="714" font-size="11.5" fill="#334155">name · icon</text>
+  <text x="744" y="734" font-size="11.5" fill="#334155">content (JSONB)</text>
+  <text x="744" y="754" font-size="11.5" fill="#334155">visibility</text>
+  <text x="744" y="810" font-size="10.5" font-weight="600" fill="#2563eb">Built-in + User</text>
+
+  <!-- Right: Object Storage -->
+  <rect x="940" y="576" width="430" height="295" rx="12" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+  <text x="960" y="602" font-size="14" font-weight="700" fill="#166534">5. PRIVATE OBJECT STORAGE (S3 + CDN)</text>
+
+  <rect x="965" y="620" width="380" height="230" rx="10" fill="#ffffff" stroke="#15803d" stroke-width="1.5"/>
+  <text x="1155" y="646" text-anchor="middle" font-size="13.5" font-weight="700" fill="#14532d">Bucket: diary-media (Private)</text>
+  <line x1="980" y1="658" x2="1330" y2="658" stroke="#e2e8f0"/>
+  <text x="985" y="684" font-size="12" fill="#334155">Path: {user_id}/{entry_id}/{uuid}.{ext}</text>
+  <text x="985" y="708" font-size="12" fill="#334155">Max Size: 10 MB per file (images, audio, PDF)</text>
+  <text x="985" y="732" font-size="12" fill="#334155">RLS: folder[1] MUST equal auth.uid()</text>
+  <text x="985" y="756" font-size="12" fill="#334155">Retrieval: Short-lived Signed URLs (1 hr)</text>
+  <text x="985" y="794" font-size="11.5" font-weight="600" fill="#15803d">Handled by: src/services/mediaService.ts</text>
+  <text x="985" y="814" font-size="11.5" fill="#475569">Upload → Save metadata → Rollback on failure</text>
+
+  <!-- Arrows from Gateway to Postgres & Storage -->
+  <line x1="650" y1="551" x2="650" y2="576" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arr-blue)"/>
+  <line x1="910" y1="735" x2="940" y2="735" stroke="#15803d" stroke-width="2.5" marker-end="url(#arr-green)"/>
+</svg>

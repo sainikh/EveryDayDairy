@@ -1,5 +1,7 @@
 import Dexie, { type EntityTable } from 'dexie'
-import type { DiaryEntry, DiaryTemplate, UserProfile } from '@/types'
+import type { DiaryEntry } from '@/domain/entry'
+import type { DiaryTemplate } from '@/domain/template'
+import type { UserProfile } from '@/domain/profile'
 
 const db = new Dexie('EveryDayDiary') as Dexie & {
   entries: EntityTable<DiaryEntry, 'id'>

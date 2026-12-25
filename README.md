@@ -154,6 +154,8 @@ npx cap sync
 | Production build | `npm run build` | Compiles TypeScript + bundles assets |
 | Preview build | `npm run preview` | Serves the `dist/` folder locally |
 | Lint | `npm run lint` | Runs ESLint on all source files |
+| Tests | `npm test` | Runs the unit and component test suite |
+| Coverage | `npm run test:coverage` | Runs tests and writes an HTML coverage report |
 
 ---
 
@@ -162,12 +164,20 @@ npx cap sync
 ```
 diary-app/
 ├── src/
-│   ├── components/      # Reusable UI components
-│   ├── pages/           # Route-level page components
-│   ├── store/           # Zustand state stores
-│   ├── lib/             # Supabase client, helpers
-│   └── main.tsx         # App entry point
-├── supabase/            # Supabase migrations & config
+│   ├── components/      # Auth, editor, layout, and template UI
+│   ├── contexts/        # App-wide React contexts (theme)
+│   ├── data/            # Built-in template content
+│   ├── domain/          # Diary, template, profile, and navigation models
+│   ├── infrastructure/  # Supabase client, env config, IndexedDB adapter
+│   ├── pages/           # Route-level screens
+│   ├── repositories/    # Local/cloud persistence and sync coordination
+│   ├── services/        # Auth, media, and settings use cases
+│   ├── stores/          # Feature-level Zustand stores
+│   ├── types/           # Compatibility exports for domain types
+│   ├── App.tsx          # Auth gate and app routes
+│   └── main.tsx         # React entry point and providers
+├── tests/unit/          # Unit and component tests
+├── supabase/            # Database schema and Supabase setup
 ├── docs/
 │   └── architecture.svg # Architecture diagram
 ├── public/              # Static assets
@@ -177,6 +187,15 @@ diary-app/
 ├── tsconfig.json        # TypeScript config
 └── capacitor.config.ts  # Capacitor configuration
 ```
+
+### Responsibility boundaries
+
+- Pages and components render the UI and call feature stores.
+- Zustand stores manage client-side state and coordinate feature operations.
+- Services handle auth, media, and settings-specific use cases.
+- Repositories coordinate local IndexedDB caching with Supabase persistence and sync.
+- Infrastructure contains external clients and storage adapters; domain modules define app models and rules.
+- `repositories/diaryRepository.ts` remains the diary sync coordinator because sign-in migration and data clearing span entries and templates.
 
 ---
 

@@ -1,4 +1,4 @@
-import { DiaryTemplate } from '@/types'
+import type { DiaryTemplate } from '@/domain/template'
 import { v4 as uuidv4 } from 'uuid'
 
 // ── Helper to build TipTap JSON doc ──

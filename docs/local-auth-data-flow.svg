@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1000" viewBox="0 0 1440 1000" role="img" aria-labelledby="title desc">
+  <title id="title">How local EveryDay Diary connects to Google and Supabase</title>
+  <desc id="desc">Three clearly separated flows: the local browser app starts Google login through Supabase Auth, Google sends the OAuth result to Supabase which redirects back to localhost, and the signed-in app reads and writes the Supabase database.</desc>
+  <defs>
+    <linearGradient id="page" x2="0" y2="1"><stop stop-color="#f8faff"/><stop offset="1" stop-color="#eef3fb"/></linearGradient>
+    <filter id="shadow" x="-15%" y="-15%" width="130%" height="140%"><feDropShadow dx="0" dy="5" stdDeviation="8" flood-color="#1d3150" flood-opacity=".10"/></filter>
+    <marker id="blueArrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M1 1 11 6 1 11Z" fill="#3568d4"/></marker>
+    <marker id="greenArrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M1 1 11 6 1 11Z" fill="#198754"/></marker>
+    <style>
+      .title{font:700 34px Inter,Segoe UI,Arial,sans-serif;fill:#14213d}.subtitle{font:400 17px Inter,Segoe UI,Arial,sans-serif;fill:#5b6b82}.cardtitle{font:700 22px Inter,Segoe UI,Arial,sans-serif;fill:#172640}.copy{font:400 16px Inter,Segoe UI,Arial,sans-serif;fill:#42536b}.tiny{font:600 13px Inter,Segoe UI,Arial,sans-serif;fill:#607087}.kicker{font:700 12px Inter,Segoe UI,Arial,sans-serif;letter-spacing:1px;fill:#fff}.arrowlabel{font:600 14px Inter,Segoe UI,Arial,sans-serif;fill:#38547f}.urlhead{font:700 15px Inter,Segoe UI,Arial,sans-serif;fill:#172640}.url{font:500 14px ui-monospace,Consolas,monospace;fill:#344765}.step{font:700 13px Inter,Segoe UI,Arial,sans-serif;fill:white}
+    </style>
+  </defs>
+  <rect width="1440" height="1000" fill="url(#page)"/>
+  <text x="72" y="76" class="title">EveryDay Diary: local app, Google login, cloud data</text>
+  <text x="72" y="110" class="subtitle">The frontend runs on your computer. Supabase Auth and Postgres are hosted online.</text>
+
+  <!-- System cards -->
+  <g filter="url(#shadow)">
+    <rect x="72" y="165" width="330" height="180" rx="20" fill="#fff" stroke="#c9d8f4" stroke-width="2"/>
+    <rect x="72" y="165" width="330" height="44" rx="20" fill="#3267d6"/><path d="M72 190h330v19H72Z" fill="#3267d6"/>
+    <rect x="555" y="165" width="330" height="180" rx="20" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+    <rect x="555" y="165" width="330" height="44" rx="20" fill="#24344e"/><path d="M555 190h330v19H555Z" fill="#24344e"/>
+    <rect x="1038" y="165" width="330" height="180" rx="20" fill="#fff" stroke="#bfe5cd" stroke-width="2"/>
+    <rect x="1038" y="165" width="330" height="44" rx="20" fill="#198754"/><path d="M1038 190h330v19h-330Z" fill="#198754"/>
+  </g>
+  <text x="96" y="194" class="kicker">YOUR COMPUTER</text><text x="579" y="194" class="kicker">HOSTED AUTH</text><text x="1062" y="194" class="kicker">HOSTED DATABASE</text>
+  <text x="96" y="246" class="cardtitle">Browser + Vite app</text>
+  <text x="96" y="278" class="copy">http://localhost:5173</text>
+  <text x="96" y="307" class="copy">React UI and Supabase client</text>
+  <text x="96" y="329" class="tiny">Only the frontend is running locally</text>
+  <text x="579" y="246" class="cardtitle">Supabase Auth</text>
+  <text x="579" y="278" class="copy">Receives Google OAuth response</text>
+  <text x="579" y="307" class="copy">Validates session and redirects</text>
+  <text x="579" y="329" class="tiny">Google Client ID + secret configured here</text>
+  <text x="1062" y="246" class="cardtitle">Supabase Postgres</text>
+  <text x="1062" y="278" class="copy">Profiles and diary entries</text>
+  <text x="1062" y="307" class="copy">Each record belongs to a user ID</text>
+  <text x="1062" y="329" class="tiny">Data remains online when localhost stops</text>
+
+  <!-- Google card -->
+  <g filter="url(#shadow)"><rect x="555" y="630" width="330" height="145" rx="20" fill="#fff" stroke="#f0d0d0" stroke-width="2"/></g>
+  <circle cx="602" cy="680" r="25" fill="#f7faff" stroke="#e1e8f2"/>
+  <text x="592" y="688" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#4285f4">G</text>
+  <text x="642" y="675" class="cardtitle">Google OAuth</text>
+  <text x="579" y="719" class="copy">Account choice and consent</text>
+  <text x="579" y="748" class="tiny">Google is the identity provider</text>
+
+  <!-- Flow 1 -->
+  <rect x="72" y="390" width="1296" height="86" rx="16" fill="#fff" stroke="#dbe4f2"/>
+  <circle cx="106" cy="433" r="17" fill="#3568d4"/><text x="102" y="438" class="step">1</text>
+  <text x="138" y="425" class="arrowlabel">Login starts</text><text x="138" y="447" class="tiny">OAuth request</text>
+  <path d="M402 433H544" stroke="#3568d4" stroke-width="4" fill="none" marker-end="url(#blueArrow)"/>
+  <text x="422" y="420" class="arrowlabel">signInWithOAuth</text>
+  <text x="605" y="425" class="arrowlabel">Supabase starts the flow</text>
+  <path d="M885 433H1027" stroke="#3568d4" stroke-width="4" fill="none" marker-end="url(#blueArrow)"/>
+  <text x="913" y="420" class="arrowlabel">redirects browser</text>
+  <text x="1092" y="425" class="arrowlabel">Google account chooser</text><text x="1092" y="447" class="tiny">The user selects an account</text>
+
+  <!-- Flow 2 -->
+  <rect x="72" y="500" width="1296" height="86" rx="16" fill="#fff" stroke="#dbe4f2"/>
+  <circle cx="106" cy="543" r="17" fill="#3568d4"/><text x="102" y="548" class="step">2</text>
+  <text x="138" y="535" class="arrowlabel">Login returns</text><text x="138" y="557" class="tiny">OAuth code and state</text>
+  <path d="M1027 543H892" stroke="#3568d4" stroke-width="4" fill="none" marker-end="url(#blueArrow)"/>
+  <text x="907" y="530" class="arrowlabel">Google callback</text>
+  <text x="605" y="535" class="arrowlabel">Supabase validates and creates session</text>
+  <path d="M555 543H410" stroke="#3568d4" stroke-width="4" fill="none" marker-end="url(#blueArrow)"/>
+  <text x="425" y="530" class="arrowlabel">redirects to app</text>
+  <text x="1092" y="535" class="arrowlabel">Google sends result</text><text x="1092" y="557" class="tiny">to Supabase callback</text>
+
+  <!-- Flow 3 -->
+  <rect x="72" y="800" width="1296" height="86" rx="16" fill="#f4fbf6" stroke="#c8e8d3"/>
+  <circle cx="106" cy="843" r="17" fill="#198754"/><text x="102" y="848" class="step">3</text>
+  <text x="138" y="835" class="arrowlabel">After sign-in</text><text x="138" y="857" class="tiny">Session is attached</text>
+  <path d="M402 843H1027" stroke="#198754" stroke-width="4" fill="none" marker-end="url(#greenArrow)"/>
+  <text x="594" y="830" class="arrowlabel">Authenticated app reads and writes the current user’s rows</text>
+  <text x="1092" y="835" class="arrowlabel">Supabase database</text><text x="1092" y="857" class="tiny">Row Level Security checks user ID</text>
+
+  <!-- URL configuration -->
+  <rect x="72" y="910" width="1296" height="64" rx="14" fill="#fff8ed" stroke="#f1c78f" stroke-width="1.5"/>
+  <text x="94" y="937" class="urlhead">Two different redirects</text>
+  <text x="294" y="934" class="url">Google → Supabase: https://gswitmcqjsfcqokjygwx.supabase.co/auth/v1/callback</text>
+  <text x="294" y="957" class="url">Supabase → local app: http://localhost:5173/** must be allowed in Redirect URLs</text>
+</svg>

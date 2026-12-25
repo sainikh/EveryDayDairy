@@ -1,7 +1,7 @@
 import {
   createContext,
   useContext,
-  useEffect,
+  useLayoutEffect,
   useState,
   type ReactNode,
 } from 'react'
@@ -15,20 +15,20 @@ interface ThemeContextValue {
 }
 
 const ThemeContext = createContext<ThemeContextValue>({
-  theme: 'system',
-  resolved: 'light',
+  theme: 'dark',
+  resolved: 'dark',
   setTheme: () => {},
 })
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setTheme] = useState<Theme>(() => {
     const saved = localStorage.getItem('diary-theme')
-    return (saved as Theme) || 'system'
+    return (saved as Theme) || 'dark'
   })
 
-  const [resolved, setResolved] = useState<'light' | 'dark'>('light')
+  const [resolved, setResolved] = useState<'light' | 'dark'>('dark')
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     localStorage.setItem('diary-theme', theme)
 
     const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)')
